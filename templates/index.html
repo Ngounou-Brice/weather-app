@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather Intelligence App</title>
+
+  <!-- Tailwind via CDN for quick prototyping -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors">
+  <div class="min-h-screen flex items-start justify-center p-6">
+    <div class="w-full max-w-4xl bg-white dark:bg-slate-800 shadow-lg rounded-2xl p-6">
+      <header class="flex items-center justify-between mb-4">
+        <h1 class="text-2xl font-semibold">Weather Intelligence</h1>
+        <div class="flex items-center gap-3">
+          <button id="locBtn" class="px-3 py-2 bg-blue-600 text-white rounded-md">Use my location</button>
+          <label class="flex items-center gap-2">
+            <input id="darkToggle" type="checkbox" />
+            Dark
+          </label>
+        </div>
+      </header>
+
+      <main>
+        <section class="mb-4">
+          <form id="searchForm" class="flex gap-2">
+            <input id="cityInput" placeholder="Enter city name (e.g., Douala, Paris)" class="flex-1 px-4 py-2 rounded-lg border" />
+            <button class="px-4 py-2 bg-green-600 text-white rounded-lg">Search</button>
+          </form>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Current weather card -->
+          <div class="col-span-2 p-4 rounded-xl bg-slate-100 dark:bg-slate-700">
+            <div id="currentCard">
+              <h2 id="locName" class="text-xl font-semibold"></h2>
+              <div class="flex items-center gap-4 mt-2">
+                <img id="weatherIcon" alt="icon" width="80" height="80" />
+                <div>
+                  <div id="temp" class="text-4xl font-bold"></div>
+                  <div id="desc" class="capitalize"></div>
+                  <div id="localTime" class="text-sm text-slate-600 dark:text-slate-300 mt-2"></div>
+                </div>
+              </div>
+
+              <div class="mt-4 grid grid-cols-3 gap-2">
+                <div class="p-2 bg-white dark:bg-slate-600 rounded-lg text-center">
+                  <div class="text-sm">Humidity</div>
+                  <div id="humidity" class="font-semibold"></div>
+                </div>
+                <div class="p-2 bg-white dark:bg-slate-600 rounded-lg text-center">
+                  <div class="text-sm">Wind (m/s)</div>
+                  <div id="wind" class="font-semibold"></div>
+                </div>
+                <div class="p-2 bg-white dark:bg-slate-600 rounded-lg text-center">
+                  <div class="text-sm">Timezone</div>
+                  <div id="tz" class="font-semibold"></div>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <button id="saveFav" class="px-3 py-1 bg-yellow-500 rounded-md">Save to favorites</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column: forecast + chart + favorites -->
+          <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-700">
+            <h3 class="font-semibold mb-2">5-day forecast</h3>
+            <div id="forecastList" class="space-y-2 max-h-48 overflow-auto"></div>
+
+            <div class="mt-4">
+              <canvas id="trendChart" height="200"></canvas>
+            </div>
+
+            <div class="mt-4">
+              <h4 class="font-medium">Favorites</h4>
+              <div id="favorites" class="flex flex-wrap gap-2 mt-2"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- <footer class="mt-6 text-sm text-slate-500">
+        Built with Flask • OpenWeatherMap • Chart.js
+      </footer> -->
+    </div>
+  </div>
+
+  <script src="/static/js/main.js" defer></script>
+</body>
+</html>

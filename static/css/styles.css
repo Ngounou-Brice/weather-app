@@ -1,0 +1,16 @@
+/* small custom styles */
+html, body {
+    height: 100%;
+  }
+  #forecastList .forecast-item {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    background: rgba(255,255,255,0.6);
+  }
+  .dark #forecastList .forecast-item {
+    background: rgba(255,255,255,0.03);
+  }
+  
